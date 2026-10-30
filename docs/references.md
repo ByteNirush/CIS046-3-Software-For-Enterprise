@@ -27,3 +27,22 @@
 | `client/src/pages/SignupPage.jsx` | Student implementation | Controlled signup form with input validation, error handling, autocomplete attributes, and redirect | 2026-10-29 |
 | `client/src/pages/LandingPage.jsx` | Student implementation | Landing page component introducing Banana Arcade with navigation to login, signup, or gameplay | 2026-10-29 |
 | `docs/references.md` | Student implementation | Documented external and Student implementation code contributions | 2026-10-29 |
+| `Banana API` | [http://marcconrad.com/uob/banana/doc.php](http://marcconrad.com/uob/banana/doc.php) | Third-party banana puzzle generator API; subject to discontinuation without notice and non-commercial use only | 2026-10-30 |
+| `server/.env.example` | Student implementation | Added Banana API URL and puzzle configuration defaults (`PUZZLE_TTL_SECONDS`, `PUZZLE_MAX_ATTEMPTS`, `BANANA_TIMEOUT_MS`) | 2026-10-30 |
+| `server/.env` | Student implementation | Added Banana API URL and puzzle configuration environment variables | 2026-10-30 |
+| `server/config/index.js` | Student implementation | Added URL parsing and positive integer validations for puzzle and Banana API settings | 2026-10-30 |
+| `server/db/schema.sql` | Student implementation | Appended `puzzles` table definition with status check constraint, UUID primary key, foreign key, and user index | 2026-10-30 |
+| `server/services/bananaService.js` | Student implementation | Implemented Banana API integration with built-in fetch, AbortController timeout, validation, and generic `BananaServiceError` | 2026-10-30 |
+| `server/services/puzzleService.js` | Student implementation | Implemented puzzle lifecycle management (`createPuzzle`, transactional `checkAnswer`, `cleanupOldPuzzles`) | 2026-10-30 |
+| `server/middleware/rateLimiters.js` | Student implementation | Added `puzzleLimiter` (20 requests per 10 mins keyed by `req.session.userId`) returning 429 JSON | 2026-10-30 |
+| `server/middleware/requireLogin.js` | Student implementation | Added session userId synchronization to support both `req.session.userId` and `req.session.user.id` | 2026-10-30 |
+| `server/middleware/requireJson.js` | Student implementation | Extracted shared middleware ensuring POST bodies provide `Content-Type: application/json` | 2026-10-30 |
+| `server/controllers/authController.js` | Student implementation | Stored `req.session.userId` on signup and login | 2026-10-30 |
+| `server/routes/auth.js` | Student implementation | Updated to import shared `requireJson` middleware | 2026-10-30 |
+| `server/controllers/puzzleController.js` | Student implementation | Implemented HTTP controllers mapping puzzle service results to 201, 200, 400, 404, 409, 410 statuses | 2026-10-30 |
+| `server/routes/puzzle.js` | Student implementation | Created puzzle router mounted at `/api/puzzle` with `requireLogin`, `puzzleLimiter`, and `requireJson` guards | 2026-10-30 |
+| `server/app.js` | Student implementation | Mounted `/api/puzzle` router and mapped `BananaServiceError` to 502 with generic friendly message | 2026-10-30 |
+| `server/package.json` | Student implementation | Added `"test": "node --test"` script | 2026-10-30 |
+| `server/tests/puzzleService.test.js` | Student implementation | Automated unit tests covering correct, wrong, exhausted attempts, expired, other user, and duplicate answers using in-memory SQLite and mocked bananaService | 2026-10-30 |
+| `client/src/api/puzzle.js` | Student implementation | Client API functions for `newPuzzle` and `submitAnswer` with error status attachment | 2026-10-30 |
+| `client/src/pages/PuzzlePage.jsx` | Student implementation | Puzzle gate UI with countdown timer, single-digit input, StrictMode mount guard, all status states, and credit line | 2026-10-30 |
