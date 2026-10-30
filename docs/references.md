@@ -70,6 +70,22 @@
 | `client/src/api/game.js` | Student implementation | Client API functions for `getStatus` and `startGame` with HTTP status error attachment | 2026-10-30 |
 | `client/src/components/GameCanvas.jsx` | Student implementation | Responsive canvas component mounting Game engine, StrictMode safe, rendering HUD from events | 2026-10-30 |
 | `client/src/pages/GamePage.jsx` | Student implementation | Game lobby and active game page handling token availability, Start game action, game over stats, and navigation | 2026-10-30 |
+| `server/package.json` | Student implementation | Added `helmet` dependency for secure HTTP headers | 2026-10-30 |
+| `server/config/gameRules.js` | Student implementation | Server-side validation constants (`MIN_SPAWN_INTERVAL_MS`, `CATCHES_PER_LEVEL`) and `maxPlausibleScore` upper-bound function | 2026-10-30 |
+| `server/services/scoreService.js` | Student implementation | Transactional `finishRun` with plausibility checks, audit logging, and `getLeaderboard` CTE query with tie-breaking | 2026-10-30 |
+| `server/middleware/originCheck.js` | Student implementation | Defense-in-depth origin validation middleware for state-changing HTTP requests | 2026-10-30 |
+| `server/controllers/gameController.js` | Student implementation | Added `finish` handler validating UUID and mapping outcome results to HTTP statuses | 2026-10-30 |
+| `server/routes/game.js` | Student implementation | Added `POST /api/game/finish` with `requireJson` and `gameLimiter`, and added `Cache-Control: no-store` | 2026-10-30 |
+| `server/routes/auth.js` | Student implementation | Added `Cache-Control: no-store` header to all authentication responses | 2026-10-30 |
+| `server/controllers/leaderboardController.js` | Student implementation | Public leaderboard handler returning top 10 and session user rank with `Cache-Control: no-store` | 2026-10-30 |
+| `server/routes/leaderboard.js` | Student implementation | Mounted public `/api/leaderboard` route | 2026-10-30 |
+| `server/app.js` | Student implementation | Integrated `helmet()`, `originCheck`, reverse proxy comment, and mounted `/api/leaderboard` | 2026-10-30 |
+| `docs/design/known-limitations.md` | Student implementation | Documented known architecture limitations and security boundaries | 2026-10-30 |
+| `server/tests/scoreService.test.js` | Student implementation | Automated unit tests for `maxPlausibleScore`, `finishRun` checks, and `getLeaderboard` using in-memory SQLite and clock injection | 2026-10-30 |
+| `client/src/api/game.js` | Student implementation | Added `finishGame` submitting only runId and score | 2026-10-30 |
+| `client/src/api/leaderboard.js` | Student implementation | Added `getLeaderboard` fetch function | 2026-10-30 |
+| `client/src/pages/GamePage.jsx` | Student implementation | Implemented score submission state machine, retry mechanism, and status displays on game over | 2026-10-30 |
+| `client/src/pages/LeaderboardPage.jsx` | Student implementation | Leaderboard table UI with top 10, current user highlight, rank outside top 10, and plain text usernames | 2026-10-30 |
 
 > **Note on Assets & Libraries**: No external art, sounds, or third-party game frameworks/libraries are used. The Banana Catch game is built in vanilla JavaScript using the native HTML5 Canvas 2D API, standard Unicode emojis, and browser input/animation primitives.
 
