@@ -1,6 +1,4 @@
 // Purpose: Client API helper to fetch server health status.
-// Author: [my name] | External/AI code in this file: Student implementation
-
 export async function fetchHealth() {
   const response = await fetch('/api/health');
   if (!response.ok) {

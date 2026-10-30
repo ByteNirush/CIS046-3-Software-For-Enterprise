@@ -1,5 +1,3 @@
-// Author: [my name] | External/AI code in this file: Student implementation, reviewed and understood by me
-
 import { createPuzzle, checkAnswer } from '../services/puzzleService.js';
 
 export async function createNewPuzzle(req, res, next) {

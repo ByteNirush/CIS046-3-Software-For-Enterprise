@@ -1,5 +1,3 @@
-// Author: [my name] | External/AI code in this file: Student implementation, reviewed and understood by me
-
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

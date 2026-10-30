@@ -1,5 +1,3 @@
-// Author: [my name] | External/AI code in this file: Student implementation, reviewed and understood by me
-
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 

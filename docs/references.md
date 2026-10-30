@@ -45,4 +45,31 @@
 | `server/package.json` | Student implementation | Added `"test": "node --test"` script | 2026-10-30 |
 | `server/tests/puzzleService.test.js` | Student implementation | Automated unit tests covering correct, wrong, exhausted attempts, expired, other user, and duplicate answers using in-memory SQLite and mocked bananaService | 2026-10-30 |
 | `client/src/api/puzzle.js` | Student implementation | Client API functions for `newPuzzle` and `submitAnswer` with error status attachment | 2026-10-30 |
-| `client/src/pages/PuzzlePage.jsx` | Student implementation | Puzzle gate UI with countdown timer, single-digit input, StrictMode mount guard, all status states, and credit line | 2026-10-30 |
+| `client/src/pages/PuzzlePage.jsx` | Student implementation | Puzzle gate UI with countdown timer, single-digit input, StrictMode mount guard, all status states, and unlocked play game link | 2026-10-30 |
+| `server/.env.example` | Student implementation | Added `PLAY_TOKEN_TTL_SECONDS=900` and `RUN_MAX_SECONDS=600` defaults | 2026-10-30 |
+| `server/.env` | Student implementation | Configured `PLAY_TOKEN_TTL_SECONDS` and `RUN_MAX_SECONDS` environment variables | 2026-10-30 |
+| `server/config/index.js` | Student implementation | Validated `PLAY_TOKEN_TTL_SECONDS` and `RUN_MAX_SECONDS` as positive integers at startup | 2026-10-30 |
+| `server/db/schema.sql` | Student implementation | Appended `play_tokens` table with status constraint, foreign keys to users and puzzles, and user index | 2026-10-30 |
+| `server/services/tokenService.js` | Student implementation | Implemented play token lifecycle (`createTokenForPuzzle`, `expireStaleTokens`, `countAvailable`, and atomic `startRun`) | 2026-10-30 |
+| `server/services/puzzleService.js` | Student implementation | Integrated transactional play token issuance upon correct answer and returned `unlocked: true` flag | 2026-10-30 |
+| `server/middleware/rateLimiters.js` | Student implementation | Added `gameLimiter` (10 requests per minute per user on POST /api/game/start) returning 429 JSON | 2026-10-30 |
+| `server/controllers/gameController.js` | Student implementation | Implemented `getStatus` (available tokens) and `start` (spend token and return runId) HTTP controllers | 2026-10-30 |
+| `server/routes/game.js` | Student implementation | Mounted `/api/game` router with `requireLogin`, `gameLimiter`, and `requireJson` protections | 2026-10-30 |
+| `server/app.js` | Student implementation | Mounted `/api/game` router under Express `/api` pipeline | 2026-10-30 |
+| `server/tests/puzzleService.test.js` | Student implementation | Updated test assertions to expect `unlocked: true` on correct answers | 2026-10-30 |
+| `server/tests/tokenService.test.js` | Student implementation | Automated unit tests covering all token lifecycle behaviors and transaction guarantees | 2026-10-30 |
+| `client/package.json` | Student implementation | Added `"test": "node --test"` script for client unit tests | 2026-10-30 |
+| `client/src/events/emitter.js` | Student implementation | Implemented custom `EventEmitter` class with `on`, `off`, `emit`, and unsubscribe cleanup function | 2026-10-30 |
+| `client/src/game/config.js` | Student implementation | Game configuration constants (dimensions, speeds, intervals, lives, frame caps, collision sizes) | 2026-10-30 |
+| `client/src/game/collision.js` | Student implementation | Pure function `rectsOverlap` for 2D axis-aligned bounding box collision detection | 2026-10-30 |
+| `client/src/game/input.js` | Student implementation | Input controller tracking keyboard (Arrows, A/D) and pointer/touch canvas drag with listener cleanup | 2026-10-30 |
+| `client/src/game/entities.js` | Student implementation | Plain JS entity classes for `Basket` and `FallingItem` with bounds and physics updates | 2026-10-30 |
+| `client/src/game/Game.js` | Student implementation | Plain JavaScript game engine running requestAnimationFrame loop, delta time capping, visibility pauses, event emissions, and canvas rendering (no external art, sounds, or game libraries) | 2026-10-30 |
+| `client/tests/collision.test.js` | Student implementation | Unit tests verifying rectangle collision overlap, non-overlap, edge touching, and invalid bounds | 2026-10-30 |
+| `client/tests/emitter.test.js` | Student implementation | Unit tests verifying event subscription, emission, payload delivery, off, and unsubscribe safety | 2026-10-30 |
+| `client/src/api/game.js` | Student implementation | Client API functions for `getStatus` and `startGame` with HTTP status error attachment | 2026-10-30 |
+| `client/src/components/GameCanvas.jsx` | Student implementation | Responsive canvas component mounting Game engine, StrictMode safe, rendering HUD from events | 2026-10-30 |
+| `client/src/pages/GamePage.jsx` | Student implementation | Game lobby and active game page handling token availability, Start game action, game over stats, and navigation | 2026-10-30 |
+
+> **Note on Assets & Libraries**: No external art, sounds, or third-party game frameworks/libraries are used. The Banana Catch game is built in vanilla JavaScript using the native HTML5 Canvas 2D API, standard Unicode emojis, and browser input/animation primitives.
+

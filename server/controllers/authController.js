@@ -1,5 +1,3 @@
-// Author: [my name] | External/AI code in this file: Student implementation, reviewed and understood by me
-
 import bcrypt from 'bcrypt';
 import db from '../db/index.js';
 
