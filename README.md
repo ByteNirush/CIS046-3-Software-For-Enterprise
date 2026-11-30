@@ -102,28 +102,28 @@ sequenceDiagram
 
     User->>Client: Open Puzzle Gate (/puzzle)
     Client->>Server: POST /api/puzzle/new
-    Server->>Banana: GET /uob/banana/api.php?out=json&base64=yes (Timeout: 5000ms)
-    Banana-->>Server: JSON { question: base64PNG, solution: digit }
-    Server->>DB: INSERT INTO puzzles (id, user_id, solution, image, status, expires_at)
-    Server-->>Client: HTTP 201 Created { id, image, expiresAt, maxAttempts } (NO SOLUTION)
+    Server->>Banana: GET /uob/banana/api.php (Timeout: 5000ms)
+    Banana-->>Server: JSON (question: base64PNG, solution: digit)
+    Server->>DB: INSERT puzzle challenge record
+    Server-->>Client: HTTP 201 Created (id, image, expiresAt - NO SOLUTION)
     Client->>User: Display puzzle image and countdown timer
 
     User->>Client: Input single digit (0-9) and submit
-    Client->>Server: POST /api/puzzle/:id/answer { guess }
+    Client->>Server: POST /api/puzzle/:id/answer with guess
     activate Server
-    Note over Server,DB: Transaction: SELECT puzzle, check user_id, expiry, and attempts
+    Note over Server,DB: Transaction: verify user_id, expiry, and attempts
     alt Guess is Correct
-        Server->>DB: UPDATE puzzles SET status = 'solved'; INSERT INTO play_tokens (status = 'unused')
-        Server-->>Client: HTTP 200 OK { correct: true, unlocked: true }
+        Server->>DB: UPDATE status to 'solved' and INSERT play_token
+        Server-->>Client: HTTP 200 OK (correct: true, unlocked: true)
         Client->>User: Display "Puzzle Solved! Correct answer!"
     else Guess is Wrong (Attempts > 0)
         Server->>DB: UPDATE puzzles SET attempts = attempts + 1
-        Server-->>Client: HTTP 200 OK { correct: false, attemptsLeft: N }
+        Server-->>Client: HTTP 200 OK (correct: false, attemptsLeft: N)
         Client->>User: Display remaining attempts warning
     else Guess is Wrong (Attempts = 0)
         Server->>DB: UPDATE puzzles SET status = 'failed'
-        Server-->>Client: HTTP 200 OK { correct: false, attemptsLeft: 0, failed: true }
-        Client->>User: Display failure message & "New Puzzle" button
+        Server-->>Client: HTTP 200 OK (correct: false, attemptsLeft: 0, failed: true)
+        Client->>User: Display failure message and "New Puzzle" button
     end
     deactivate Server
 ```
