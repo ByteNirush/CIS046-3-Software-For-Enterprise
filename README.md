@@ -306,17 +306,17 @@ All state-changing endpoints (`POST`) are protected by `originCheck`. All authen
 ---
 
 ## Software Provenance & Technical Credits
-  
-  - **Developer**: Nirush Man Shrestha (Student ID: 2427104)
-  - **Course**: CIS046-3 Software For Enterprise — University of Bedfordshire
-  - **System Architecture**: Multi-tier distributed web application designed and authored by the student.
-  - **Third-Party Services**: Banana Puzzle API created by Dr. Marc Conrad (University of Bedfordshire) — [http://marcconrad.com/uob/banana/doc.php](http://marcconrad.com/uob/banana/doc.php).
-  - **Core Open-Source Dependencies**: React 18, React Router DOM, Express.js, `better-sqlite3`, `bcrypt`, `helmet`, `express-rate-limit`, `express-session`, Vite.
-  - **Development Tooling**: Built with modern JavaScript standards (ES Modules), HTML5 Canvas 2D, Web Audio API, and verified using Node.js built-in automated test runner (`node --test`).
-  
-  ---
-  
-  ## Credits and Banana API Terms of Use
+
+- **Developer**: Nirush Man Shrestha (Student ID: 2427104)
+- **Course**: CIS046-3 Software For Enterprise — University of Bedfordshire
+- **System Architecture**: Multi-tier distributed web application designed and authored by the student.
+- **Third-Party Services**: Banana Puzzle API created by Dr. Marc Conrad (University of Bedfordshire) — [http://marcconrad.com/uob/banana/doc.php](http://marcconrad.com/uob/banana/doc.php).
+- **Core Open-Source Dependencies**: React 18, React Router DOM, Express.js, `better-sqlite3`, `bcrypt`, `helmet`, `express-rate-limit`, `express-session`, Vite.
+- **Development Tooling**: Built with modern JavaScript standards (ES Modules), HTML5 Canvas 2D, Web Audio API, and verified using Node.js built-in automated test runner (`node --test`).
+
+---
+
+## Credits and Banana API Terms of Use
 
 - **Banana API Author**: Dr. Marc Conrad (University of Bedfordshire).
 - **Service Documentation**: [http://marcconrad.com/uob/banana/doc.php](http://marcconrad.com/uob/banana/doc.php)
